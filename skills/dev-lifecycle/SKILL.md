@@ -69,8 +69,8 @@ Every phase that produces a document ends the same way:
 1. **Draft** the artifact with `status: draft`.
 2. **Challenge pass.** Critique your own draft as a sceptical senior reviewer would: weakest parts, missing cases, simpler alternatives, risks, anything unjustified. Fix whatever is plainly a fix. Keep the points that need the owner's decision for step 5.
 3. **Goldfish review.** Fresh-context subagents check the artifact, following `references/goldfish.md`. They never see this conversation.
-4. **Sort the findings.** For each finding, either fix it, contest it with a reason, or escalate it to the owner. Every business or architecture finding is escalated.
-5. **Owner approval.** Present a short summary of the artifact, the escalated findings and your open challenge points. Ask the owner to approve.
+4. **Sort the findings.** For each finding, either fix it, contest it with a reason, or escalate it to the owner. Every business or architecture finding is escalated. Fixes go straight into the draft artifact. The artifact is the only record: goldfish output isn't saved anywhere else.
+5. **Owner approval.** Present a short summary of the artifact, the list of changes made because of goldfish findings, the contested findings with your reasons, the escalated findings and your open challenge points. The owner approves or rejects each change. Revert any change they reject. Then ask them to approve the artifact.
 6. When the owner approves, set `status: approved` and the approval date.
 
 Execute is the exception: it gates each task with a code review and checks in after each slice. See its reference.

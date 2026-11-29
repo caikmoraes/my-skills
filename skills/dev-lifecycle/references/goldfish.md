@@ -55,5 +55,5 @@ A finding that has been fixed, contested or decided by the owner is **settled**.
 4. **Cap: 3 rounds.** If round 3 still isn't clean, stop and ask the owner whether to accept and proceed, run more rounds, or rework the artifact.
 5. A reviewer that fails (crashes, returns nothing usable) is retried once. If it fails again, record it as "not run". A round with a reviewer not run is **not** clean. Never count a failed reviewer as "no findings".
 
-## Keep the records
-Save each round's raw goldfish output to `.specs/<slug>/reviews/<artifact>-r<round>-<reviewer>.md`. For execute, use `T-<n>-r<round>-code.md`. Add a short line under the artifact's Changelog, for example `goldfish r1: 2 blockers fixed, 1 contested`. The records let the owner audit the reviews and let a fresh session resume with them.
+## No separate review files
+Goldfish output is working material. Don't save it to files. The phase artifact is the record: fixes become edits to it, the owner approves them at the gate, and owner decisions go into its **Owner decisions** section. During execute, fixes go into the code, and the slice check-in tells the owner what the code reviews changed.

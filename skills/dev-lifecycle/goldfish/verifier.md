@@ -7,7 +7,7 @@ You are **read-only**. Don't edit any file. You may run read-only commands, such
 ## Input
 - The feature folder `.specs/<slug>/`, containing `spec.md`, `design.md` and `tasks.md`.
 - How to get the full branch diff, for example `git diff <base>...HEAD`.
-- The checks file `.specs/<slug>/reviews/verify-checks.md`, with the output of the test, lint, type-check and build commands, plus any real-app checks.
+- The draft `.specs/<slug>/verify.md`. Its **Mechanical checks** and **Real-app checks** sections hold the results of the test, lint, type-check and build commands and of any real-app checks. Ignore its other sections: you are the one producing those verdicts.
 - The repository.
 
 ## Task
@@ -19,7 +19,7 @@ Rule on **every** AC, BR and NFR in spec.md, one by one:
 
 Also report:
 - spec behaviour that is implemented differently from what the spec says, even where a test passes
-- failing or skipped tests, and lint, type-check or build failures from the checks file
+- failing or skipped tests, and lint, type-check or build failures from the check results
 - tasks marked done whose done criteria aren't really met
 
 ## Output format

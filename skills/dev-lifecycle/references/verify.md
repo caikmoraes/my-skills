@@ -10,20 +10,20 @@ The main session built this feature, so it's the worst choice to judge it. It ru
 ## Process
 
 ### 1. Run the mechanical checks
-Find the project's commands in its docs, its CLAUDE.md, or its build files (`package.json`, `Makefile`, `Cargo.toml`, `pyproject.toml` and so on). Run the full test suite, lint, type-check and build. Save each command's output to `.specs/<slug>/reviews/verify-checks.md`, trimmed to the relevant parts if it's long.
+Find the project's commands in its docs, its CLAUDE.md, or its build files (`package.json`, `Makefile`, `Cargo.toml`, `pyproject.toml` and so on). Run the full test suite, lint, type-check and build. Start a draft `verify.md` from the template below and fill in its **Mechanical checks** section: each command, its result, and the relevant output, such as failing tests and error messages.
 
 ### 2. Check user-facing ACs in the real app
-For every AC about what a user sees or does, launch the app (with the `run` skill if available, otherwise the project's documented way) and act out the scenario. Record what you did and what happened in the checks file. Tests can pass while the real app is still broken. If the app can't be run here, say so and record it as a gap. Don't pretend it was checked.
+For every AC about what a user sees or does, launch the app (with the `run` skill if available, otherwise the project's documented way) and act out the scenario. Record what you did and what happened under **Real-app checks** in the draft verify.md. Tests can pass while the real app is still broken. If the app can't be run here, say so and record it as a gap. Don't pretend it was checked.
 
 ### 3. Get the goldfish verdicts
 Start these two in parallel, each in a fresh `general-purpose` subagent (never `fork`):
-- **Spec verifier** (`goldfish/verifier.md`): spec, design, tasks, the full branch diff (`git diff <base>...HEAD`) and the checks file. It rules pass, fail or gap on every AC, BR and NFR, citing evidence.
+- **Spec verifier** (`goldfish/verifier.md`): spec, design, tasks, the full branch diff (`git diff <base>...HEAD`) and the draft verify.md with the check results. It rules pass, fail or gap on every AC, BR and NFR, citing evidence.
 - **Holistic reviewer** (`goldfish/holistic.md`): the full branch diff plus spec and design. It looks for problems only visible across tasks: security, duplication, inconsistent patterns, dead code and over-engineering.
 
 **What counts as evidence:** an AC or BR is met only by a named, **passing automated test** that really exercises it. For an NFR, a measurement or a test. Something checked only by hand is a **gap**, and the owner decides whether to accept it.
 
-### 4. Write verify.md
-Use the template below. Sort the holistic findings the same way as in any other goldfish review (fix, contest, escalate).
+### 4. Complete verify.md
+Fill in the remaining sections from the goldfish verdicts. Sort the holistic findings the same way as in any other goldfish review (fix, contest, escalate).
 
 ### 5. Handle failures
 Every failure, every gap the owner doesn't accept, and every holistic finding marked "fix" becomes a fix task in tasks.md, under a final `## Fixes from verify` slice, with traceability and test-first like any other task.
@@ -36,7 +36,7 @@ Every failure, every gap the owner doesn't accept, and every holistic finding ma
 When everything passes, or the owner has explicitly accepted the remaining gaps:
 1. Ask the owner to approve verify.md.
 2. Set every artifact of the feature (spec, design, tasks, verify) to `status: done`.
-3. Make a final commit: the last task hash in tasks.md, plus verify.md and the reviews.
+3. Make a final commit: the last task hash in tasks.md, plus verify.md.
 4. Offer to push the branch and open a PR. Do it only if the owner says yes. The PR description links `.specs/<slug>/spec.md` and summarises verify.md. Follow the owner's PR rules, including no "generated with" footer.
 5. Remind the owner of any lasting design decisions that haven't been proposed for the project's decision log yet.
 
