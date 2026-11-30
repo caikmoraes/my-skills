@@ -44,5 +44,3 @@ Stop and report, without building a workaround, when:
 ## Questions / problems for the owner
 - <only if status is not done, or something surprising came up>
 ```
-
-If the coordinator sends you code-review findings, fix the ones it marked as fixes, run the tests again, and send an updated report.

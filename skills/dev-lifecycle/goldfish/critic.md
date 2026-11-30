@@ -50,10 +50,10 @@ Read everything relevant in full. If a claim about existing code matters, check 
 ## Output format
 
 ```markdown
-# Critic review — <artifact> (<lens> lens) — round <k>
+# Critic review — <artifact> (<lens> lens)
 
 ## Findings
-### critic-r<k>-1
+### critic-1
 - **Severity:** 🔴 Blocker | 🟡 Major | 🟢 Nit
 - **Where:** <section / ID / file:line>
 - **Problem:** <what is wrong>

@@ -25,7 +25,7 @@ Also report:
 ## Output format
 
 ```markdown
-# Spec verification — <slug> — round <k>
+# Spec verification — <slug>
 
 ## Requirements
 | ID | Requirement (short) | Evidence | Result | Notes |
@@ -36,7 +36,7 @@ Also report:
 - <check>: <ok / problem>
 
 ## Other findings
-### verifier-r<k>-1
+### verifier-1
 - **Severity:** 🔴 Blocker | 🟡 Major | 🟢 Nit
 - **Where:** …
 - **Problem:** …

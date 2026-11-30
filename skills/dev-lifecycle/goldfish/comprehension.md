@@ -26,7 +26,7 @@ Don't judge whether the idea is good. That isn't your role. Judge only whether t
 ## Output format
 
 ```markdown
-# Comprehension review — <artifact> — round <k>
+# Comprehension review — <artifact>
 
 ## Paraphrase
 **What this proposes:** …
@@ -36,7 +36,7 @@ Don't judge whether the idea is good. That isn't your role. Judge only whether t
 - <section>: <paraphrase or "CANNOT PARAPHRASE">
 
 ## Findings
-### comprehension-r<k>-1
+### comprehension-1
 - **Severity:** 🔴 Blocker | 🟡 Major | 🟢 Nit
 - **Where:** <section / ID / quote>
 - **Problem:** <what is unclear and why>

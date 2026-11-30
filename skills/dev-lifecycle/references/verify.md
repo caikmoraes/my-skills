@@ -1,6 +1,6 @@
 # Phase 5: Verify
 
-Check that the finished feature meets the **spec**. "All tasks done" doesn't prove that: each per-task review only saw its own diff. Here, every AC, BR and NFR gets ruled on with evidence, and the whole branch is reviewed as one piece of code.
+Check that the finished feature meets the **spec**. "All tasks done" doesn't prove that, and no goldfish has seen the code yet. Here, every AC, BR and NFR gets ruled on with evidence, and the whole branch is reviewed as one piece of code.
 
 **Precondition:** every task in `tasks.md` is `done`. Read spec, design and tasks in full.
 
@@ -18,7 +18,7 @@ For every AC about what a user sees or does, launch the app (with the `run` skil
 ### 3. Get the goldfish verdicts
 Start these two in parallel, each in a fresh `general-purpose` subagent (never `fork`):
 - **Spec verifier** (`goldfish/verifier.md`): spec, design, tasks, the full branch diff (`git diff <base>...HEAD`) and the draft verify.md with the check results. It rules pass, fail or gap on every AC, BR and NFR, citing evidence.
-- **Holistic reviewer** (`goldfish/holistic.md`): the full branch diff plus spec and design. It looks for problems only visible across tasks: security, duplication, inconsistent patterns, dead code and over-engineering.
+- **Holistic reviewer** (`goldfish/holistic.md`): the full branch diff plus spec, design and tasks. It is the only code review the feature gets: bugs, scope creep, security, duplication, inconsistent patterns, dead code and over-engineering.
 
 **What counts as evidence:** an AC or BR is met only by a named, **passing automated test** that really exercises it. For an NFR, a measurement or a test. Something checked only by hand is a **gap**, and the owner decides whether to accept it.
 
@@ -29,7 +29,7 @@ Fill in the remaining sections from the goldfish verdicts. Sort the holistic fin
 Every failure, every gap the owner doesn't accept, and every holistic finding marked "fix" becomes a fix task in tasks.md, under a final `## Fixes from verify` slice, with traceability and test-first like any other task.
 1. Show the owner the fix plan and get approval.
 2. Run the tasks through Execute.
-3. Run Verify again from step 1, with fresh goldfish.
+3. Run the mechanical checks (step 1) and the affected real-app checks (step 2) again, and update the verdicts in verify.md for the requirements the fix tasks address, citing the new test evidence. Don't start new goldfish: verify gets one goldfish round, like every artifact. At the approval step, tell the owner which verdicts changed after the goldfish round, so they know those weren't checked by a goldfish.
 4. If a failure shows the spec or design itself was wrong, follow "Fixing an earlier artifact" in SKILL.md instead.
 
 ### 6. Get the owner's approval and finish
@@ -80,7 +80,7 @@ PASS | FAIL | PASS WITH ACCEPTED GAPS — <one sentence>
 - <ID> — <why accepted>, <date>
 
 ## Fix tasks created
-- T-<n> … (round <k>)
+- T-<n> …
 
 ## Owner decisions
 

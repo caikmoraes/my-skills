@@ -24,7 +24,7 @@ This lifecycle is for work big enough that a misunderstanding costs days. For a 
 1. Look for `.specs/*/`. Read the frontmatter of every artifact in it to see each feature's state.
 2. If the user named a feature, or exactly one feature is in progress, continue from its first artifact that isn't `approved` yet. If the owner asks for a later phase, that phase's own preconditions decide whether it can start. If more than one feature is in progress and none is named, ask which one.
 3. If there's no folder for this feature yet, start at Specify.
-4. Read the phase's reference file before doing any of its work. Also read `references/goldfish.md` before the first review of the session.
+4. Read the phase's reference file before doing any of its work. Also read `references/goldfish.md` before the first goldfish review of the session.
 
 **A phase never starts while the artifact before it is still `draft`.** Approval is what makes an artifact a contract the next phase can build on. If the owner asks to skip ahead, explain what would be unchecked, then do what they decide.
 
@@ -68,12 +68,12 @@ Every phase that produces a document ends the same way:
 
 1. **Draft** the artifact with `status: draft`.
 2. **Challenge pass.** Critique your own draft as a sceptical senior reviewer would: weakest parts, missing cases, simpler alternatives, risks, anything unjustified. Fix whatever is plainly a fix. Keep the points that need the owner's decision for step 5.
-3. **Goldfish review.** Fresh-context subagents check the artifact, following `references/goldfish.md`. They never see this conversation.
+3. **Goldfish review.** One round of fresh-context subagents checks the artifact, following `references/goldfish.md`. They never see this conversation. Fixes are not re-reviewed by goldfish; the owner checks them at the gate.
 4. **Sort the findings.** For each finding, either fix it, contest it with a reason, or escalate it to the owner. Every business or architecture finding is escalated. Fixes go straight into the draft artifact. The artifact is the only record: goldfish output isn't saved anywhere else.
 5. **Owner approval.** Present a short summary of the artifact, the list of changes made because of goldfish findings, the contested findings with your reasons, the escalated findings and your open challenge points. The owner approves or rejects each change. Revert any change they reject. Then ask them to approve the artifact.
 6. When the owner approves, set `status: approved` and the approval date.
 
-Execute is the exception: it gates each task with a code review and checks in after each slice. See its reference.
+Execute is the exception: it has no artifact and no goldfish review. It confirms each task's tests and checks in after each slice. See its reference.
 
 ## Artifact frontmatter and common sections
 
@@ -106,6 +106,6 @@ When verify passes and the owner approves it, set every artifact of the feature 
 
 Our Claude session is the *elephant*: it holds the whole conversation and drafts the artifacts. *Goldfish* are fresh subagents with no conversation history. They review only what is written down, which is exactly how the next phase, a new session or a teammate will read it.
 
-What a goldfish finds is what the artifact fails to say. The rules for running them (reviewer roles, inputs, severities, rounds, sorting the findings) and their prompts are in `references/goldfish.md` and `goldfish/`.
+What a goldfish finds is what the artifact fails to say. The rules for running them (reviewer roles, inputs, severities, the single round, sorting the findings) and their prompts are in `references/goldfish.md` and `goldfish/`.
 
 If you cannot start a fresh subagent, stop and tell the owner. A review in your own context is not a goldfish review, so never fall back to reviewing your own work.
