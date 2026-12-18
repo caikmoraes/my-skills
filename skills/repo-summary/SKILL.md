@@ -1,9 +1,9 @@
 ---
-name: ghpending-summary
+name: repo-summary
 description: Summarise open/pending GitHub pull requests and issues using the `ghpending` CLI as the only source — for the current repo when run inside a git repo, or for every tracked repo when run from a non-repo folder such as ~/Projects. Use whenever the user asks what's pending, open or waiting on GitHub, "what PRs/issues are open", "what's left to do here", "anything waiting for review", "ghpending", a digest/overview/status of issues and PRs, or what to pick up next — even if they don't name ghpending.
 ---
 
-# ghpending summary
+# repo summary
 
 Turn `ghpending`'s digest into a short, readable summary of open PRs and issues.
 `ghpending` is the single source of truth here: don't call `gh` or the GitHub
